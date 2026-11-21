@@ -1,0 +1,24 @@
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	background-color: #10110f;
+	color: #f1f0e7;
+	font-family: var(--font-inter);
+}
+html,
+body {
+	font-size: 62.5%;
+}
+
+button {
+	all: unset;
+	cursor: pointer;
+	font-family: var(--font-inter);
+	background: transparent;
+	border: 1px solid transparent;
+	box-sizing: border-box;
+}

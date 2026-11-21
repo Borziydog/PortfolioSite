@@ -1,0 +1,261 @@
+.page {
+	width: 100%;
+	padding: 0 5.6rem;
+}
+
+.quote {
+	font-size: 1.1rem;
+	font-weight: 500;
+	color: #a1a497;
+}
+
+.readyToNew {
+	width: 23.7rem;
+	display: flex;
+	gap: 0.8rem;
+
+	font-size: 1.2rem;
+	font-weight: 500;
+	color: #d4ff48;
+	span {
+		width: 1.2rem;
+		height: 1.2rem;
+		border-radius: 50%;
+		background: #d4ff48;
+	}
+}
+
+.feedback {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background: #d4ff48;
+	color: #10110f;
+	width: 21.9rem;
+
+	height: 5.6rem;
+	font-size: 1.4rem;
+	font-weight: 500;
+	gap: 4rem;
+}
+
+.watchProject {
+	font-size: 1.4rem;
+	font-weight: 500;
+	color: #f1f0e7;
+	text-decoration: none;
+}
+
+.flexOneLine {
+	display: flex;
+	align-items: center;
+}
+
+.mainBlock {
+	display: grid;
+	grid-template-rows: minmax(0, 1.5fr) 1.4rem minmax(0, 2fr);
+	height: minmax(calc(100vh - 10.4rem), fit-content);
+	gap: 1rem;
+	padding: 3rem 0;
+
+	.blockHead {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		// justify-content: center;
+		// justify-content: space-between;
+		border-bottom: 1px solid #34372c;
+		user-select: none;
+		container-type: size;
+		h1 {
+			font-style: normal;
+			font-weight: 700;
+			line-height: 100%;
+			font-size: 22rem;
+			font-size: 15cqw;
+			line-height: 0.85;
+			letter-spacing: -0.07em;
+			margin-top: auto;
+			margin-bottom: auto;
+			// margin-bottom: 2.6rem;
+		}
+	}
+
+	.article {
+		height: 100%;
+		display: flex;
+		// flex-direction: column;
+		justify-content: space-between;
+		container-type: inline-size;
+		.text {
+			display: flex;
+			flex-direction: column;
+			gap: 2rem;
+			justify-content: space-between;
+			h2 {
+				font-size: 4cqw;
+				font-weight: 500;
+				line-height: 103%;
+				letter-spacing: -0.05em;
+				color: #f1f0e7;
+				span {
+					color: #d4ff48;
+				}
+			}
+			p {
+				font-size: 1.7rem;
+				line-height: 120%;
+				font-weight: 400;
+				color: #a1a497;
+			}
+		}
+		.illustration {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+			svg {
+				margin-top: 7.4rem;
+			}
+			.label {
+				font-size: 1.1rem;
+				font-weight: 500;
+				color: #d4ff48;
+				margin-bottom: 1rem;
+			}
+			.sublabel {
+				font-size: 1.5rem;
+				font-weight: 400;
+				color: #a1a497;
+			}
+		}
+		.text,
+		.illustration {
+			width: fit-content;
+			height: 100%;
+		}
+	}
+	border-bottom: 1px solid #34372c;
+}
+
+.articleHead {
+	font-size: 1.1rem;
+	font-weight: 500;
+	color: #d4ff48;
+	margin-bottom: 2rem;
+}
+
+.stack,
+.projectCard {
+	padding: 3.8rem 0;
+}
+
+.stack {
+	height: 48rem;
+	border-bottom: 1px solid #34372c;
+	.flex {
+		margin-top: 3.9rem;
+		width: 100%;
+		display: grid;
+		gap: 10rem;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+	}
+	.info {
+		h2 {
+			font-size: 4.9rem;
+			font-weight: 500;
+			color: #f1f0e7;
+		}
+		p {
+			margin-top: 4.4rem;
+			font-size: 1.6rem;
+			font-weight: 400;
+			color: #a1a497;
+		}
+	}
+
+	.stackCard {
+		&:first-child {
+			border-bottom: 1px solid #34372c;
+		}
+		height: 18.7rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 2rem 0;
+		padding-top: 0;
+		.header {
+			font-size: 1.1rem;
+			font-weight: 500;
+			color: #a1a497;
+		}
+
+		div {
+			p {
+				font-size: 3.5rem;
+				font-weight: 500;
+			}
+		}
+		.description {
+			font-size: 1.3rem;
+			font-weight: 400;
+			color: #a1a497;
+		}
+	}
+}
+
+.projectCard {
+	h2 {
+		font-size: 5.6rem;
+		font-weight: 500;
+		color: #f2f4f8;
+	}
+	.projects {
+		width: 100%;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		column-gap: 2.5rem;
+		row-gap: 4rem;
+		@media (min-width: 768px) {
+			.project:nth-child(even) {
+				margin-top: 6rem;
+			}
+		}
+
+		@media (max-width: 767px) {
+			.projects {
+				grid-template-columns: 1fr;
+				row-gap: 3rem;
+			}
+		}
+		.project {
+			margin-top: 2.7rem;
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			gap: 2.5rem;
+			img {
+				width: 100%;
+				aspect-ratio: 32 / 17;
+			}
+			.content {
+				display: flex;
+				justify-content: space-between;
+				.info {
+					display: flex;
+					flex-direction: column;
+					gap: 1rem;
+					h3 {
+						font-size: 2.3rem;
+						font-weight: 500;
+						color: #f1f0e7;
+					}
+					p {
+						font-size: 1.3rem;
+						font-weight: 400;
+						color: #a1a497;
+					}
+				}
+			}
+		}
+	}
+}

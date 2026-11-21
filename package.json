@@ -1,25 +1,32 @@
 {
-  "name": "vizitka",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.6",
-    "typescript": "^5"
-  }
+	"name": "vizitka",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev",
+		"build": "next build",
+		"start": "next start",
+		"lint": "eslint . --max-warnings=0 --cache --cache-location .next/cache/eslint",
+		"lint:fix": "npm run lint -- --fix",
+		"format": "prettier . --write --cache --cache-location .next/cache/prettier",
+		"format:check": "prettier . --check --cache --cache-location .next/cache/prettier",
+		"typecheck": "tsc --noEmit",
+		"check": "npm run typecheck && npm run lint && npm run format:check"
+	},
+	"dependencies": {
+		"next": "16.4.6",
+		"react": "19.3.0",
+		"react-dom": "19.3.0"
+	},
+	"devDependencies": {
+		"@types/node": "^20",
+		"@types/react": "^19",
+		"@types/react-dom": "^19",
+		"babel-plugin-react-compiler": "1.0.0",
+		"eslint": "^9",
+		"eslint-config-next": "16.4.6",
+		"eslint-config-prettier": "^10.1.8",
+		"prettier": "^3.10.1",
+		"typescript": "^5"
+	}
 }
