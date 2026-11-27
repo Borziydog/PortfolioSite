@@ -1,0 +1,144 @@
+.dialog {
+	width: 64rem;
+	height: fit-content;
+	position: fixed;
+	inset: 0;
+	margin: auto;
+	flex-direction: column;
+	background: #10110f;
+	border: 1px solid #34372c;
+	padding: 4rem;
+
+	opacity: 0;
+	transform: translateY(16px) scale(0.96);
+
+	transition:
+		opacity 0.25s ease,
+		transform 0.25s ease,
+		display 0.25s allow-discrete,
+		overlay 0.25s allow-discrete;
+
+	.nameandcontact {
+		width: 100%;
+		display: flex;
+		gap: 2rem;
+	}
+
+	@starting-style {
+		&[open] {
+			opacity: 0;
+			transform: translateY(16px) scale(0.96);
+		}
+	}
+
+	&::backdrop {
+		background: rgba(0, 0, 0, 0);
+		backdrop-filter: blur(0px);
+		transition:
+			background 0.25s ease,
+			backdrop-filter 0.25s ease,
+			display 0.25s allow-discrete,
+			overlay 0.25s allow-discrete;
+	}
+
+	&[open]::backdrop {
+		background: rgba(0, 0, 0, 0.7);
+		backdrop-filter: blur(4px);
+	}
+
+	@starting-style {
+		&[open]::backdrop {
+			background: rgba(0, 0, 0, 0);
+			backdrop-filter: blur(0px);
+		}
+	}
+
+	&[open] {
+		display: flex;
+		flex-direction: column;
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+
+	.head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		p {
+			font-size: 1rem !important;
+			font-weight: 500 !important;
+			color: #d4ff48 !important;
+		}
+		margin-bottom: 2rem;
+	}
+
+	.form {
+		svg {
+			margin: 2.4rem 0;
+		}
+		h3 {
+			font-size: 3.9rem;
+			font-weight: 500;
+			color: #f1f0e7;
+		}
+		p {
+			margin-top: 1.4rem;
+			font-size: 1.6rem;
+			font-weight: 400;
+			color: #a1a497;
+		}
+		.inputGroup {
+			margin-top: 2rem;
+			margin-bottom: 2rem;
+			display: flex;
+			flex-direction: column;
+			gap: 0.8rem;
+			width: 100%;
+			label {
+				font-size: 1.2rem;
+				font-weight: 500;
+				color: #f1f0e7;
+			}
+			input {
+				width: 100%;
+				height: 5.2rem;
+				background: #1a1d16;
+				border: 1px solid #424737;
+				outline: none;
+				padding: 1.4rem;
+				color: #f1f0e7;
+				font-weight: 500;
+				font-family: var(--font-inter);
+			}
+			textarea {
+				width: 100%;
+				min-height: 11rem;
+				height: fit-content;
+				background: #1a1d16;
+				border: 1px solid #424737;
+				outline: none;
+				padding: 1.4rem;
+				color: #f1f0e7;
+				font-weight: 400;
+				font-family: var(--font-inter);
+				resize: none;
+			}
+		}
+	}
+}
+
+.send {
+	display: flex;
+	justify-content: space-between;
+	padding: 0 1.6rem;
+	height: 6.3rem;
+	align-items: center;
+	background: #d4ff48;
+	color: #10110f;
+	width: 100%;
+
+	height: 5.6rem;
+	font-size: 1.4rem;
+	font-weight: 500;
+	gap: 4rem;
+}

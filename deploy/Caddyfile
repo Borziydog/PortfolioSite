@@ -1,0 +1,37 @@
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	request_body {
+		max_size 106MiB
+	}
+	@public_api path /api/projects /api/projects/* /api/feedback
+	handle @public_api {
+		uri strip_prefix /api
+		reverse_proxy api:3001
+	}
+	handle /uploads/* {
+		reverse_proxy api:3001
+	}
+	handle {
+		reverse_proxy site:3000
+	}
+}
+
+{$ADMIN_ADDRESS} {
+	encode zstd gzip
+	request_body {
+		max_size 106MiB
+	}
+	handle_path /api/* {
+		reverse_proxy api:3001 {
+			transport http {
+				response_header_timeout 150s
+			}
+		}
+	}
+	handle /uploads/* {
+		reverse_proxy api:3001
+	}
+	handle {
+		reverse_proxy admin:80
+	}
+}

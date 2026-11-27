@@ -2,7 +2,7 @@ import s from "./footer.module.scss";
 
 export function FooterComponent() {
 	return (
-		<article className={s.contact}>
+		<article className={s.contact} id="contact">
 			<p className={s.articleHead}>03 / КОНТАКТЫ</p>
 			<div className={s.content}>
 				<div className={s.mainInfo}>
@@ -12,7 +12,7 @@ export function FooterComponent() {
 						<p>Открыт к проектной работе и сотрудничеству с командой.</p>
 					</div>
 					<div className={s.contacts}>
-						<a className={s.button}>
+						<a href="https://t.me/borrrrzzzziiyyy" className={s.button}>
 							Telegram
 							<svg
 								width="14"
@@ -31,14 +31,13 @@ export function FooterComponent() {
 							className={s.flexOneLine}
 							style={{ marginTop: "3rem", justifyContent: "space-between" }}
 						>
-							<a>Email ↗</a>
-							<a>GitHub ↗</a>
+							<a href="mailto:dev@borziydog.space">Email ↗</a>
+							<a href="https://github.com/Borziydog">GitHub ↗</a>
 						</div>
 					</div>
 				</div>
 				<div className={s.footer}>
 					<p>Frontend × Backend. Один подход к качеству.</p>
-					<p>СВЯЗАТЬСЯ И НАЧАТЬ ↗</p>
 				</div>
 			</div>
 		</article>

@@ -69,6 +69,7 @@
 				padding: 0 2rem;
 			}
 			a {
+				text-decoration: none;
 				font-family: var(--font-inter);
 				color: #10110f;
 				font-size: 1.8rem;
@@ -77,6 +78,45 @@
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
+			}
+		}
+	}
+}
+
+.flexOneLine {
+	display: flex;
+	margin-top: 3rem;
+	justify-content: space-between;
+	margin-bottom: 2rem;
+}
+
+@media (max-width: 767px) {
+	.contact {
+		height: fit-content;
+		.content {
+			.mainInfo {
+				display: flex;
+				flex-direction: column;
+				gap: 2rem;
+				.info {
+					h2 {
+						font-size: 5.3rem;
+					}
+					h3 {
+						font-size: 2.9rem;
+					}
+					P {
+						font-size: 1.5rem;
+					}
+				}
+			}
+			.footer {
+				height: fit-content;
+				gap: 2rem;
+				margin-top: 2rem;
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
 			}
 		}
 	}

@@ -1,0 +1,15 @@
+.git
+.next
+node_modules
+coverage
+out
+build
+.vscode
+.env
+.env.*
+*.pem
+*.key
+*.tsbuildinfo
+*.log
+package-lock.json
+deploy

@@ -39,6 +39,7 @@
 				font-size: 25cqw;
 				line-height: 0.85;
 				letter-spacing: -0.07em;
+				user-select: none;
 			}
 		}
 		.info {
@@ -107,6 +108,16 @@
 	}
 }
 
+.allprojects {
+	height: 10rem;
+	z-index: 999;
+	font-weight: 500;
+	font-size: 1.4rem;
+	color: #f1f0e7;
+	text-decoration: none;
+	margin-top: 10rem;
+}
+
 .article {
 	width: 100%;
 	padding: 2.4rem 0;
@@ -119,8 +130,63 @@
 }
 
 .screenshots {
-	img {
-		aspect-ratio: 35 / 17;
+	min-width: 0;
+
+	.slideAnimation {
+		transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.carousel {
+		margin-top: 4rem;
+		width: 100%;
+		min-width: 0;
+	}
+
+	.slider {
+		width: 100%;
+		margin: 0;
+		overflow: hidden;
+	}
+
+	.trayWrap {
+		overflow: hidden;
+	}
+
+	.screenshotFrame {
+		position: relative;
+		isolation: isolate;
+		width: 100%;
+		height: clamp(320px, 70dvh, 800px);
+		overflow: hidden;
+		border-radius: 20px;
+		background: #10120f;
+
+		.screenshotBackdrop,
+		.screenshot {
+			position: absolute;
+			inset: 0;
+			display: block;
+			width: 100%;
+			height: 100%;
+			max-width: none;
+			margin: 0;
+			border-radius: 0;
+			pointer-events: none;
+		}
+
+		.screenshotBackdrop {
+			z-index: 0;
+			object-fit: cover;
+			filter: blur(40px) brightness(0.35);
+			transform: scale(1.15);
+		}
+
+		.screenshot {
+			z-index: 1;
+			object-fit: contain;
+			opacity: 1;
+			transform: none;
+		}
 	}
 }
 
@@ -153,5 +219,66 @@
 			font-size: 1.9rem;
 			font-weight: 400;
 		}
+	}
+}
+
+@media (max-width: 767px) {
+	.page {
+		padding: 0 2rem;
+	}
+
+	.hero {
+		.head {
+			display: flex;
+			flex-direction: column;
+			gap: 2rem;
+			height: fit-content;
+			.naming {
+				h1 {
+					font-size: 9.3rem;
+				}
+				height: 16rem;
+			}
+			.info {
+				h2 {
+					font-size: 3rem;
+				}
+				p {
+					font-size: 1.6rem;
+				}
+			}
+		}
+		.projectData {
+			display: flex;
+			flex-direction: column;
+			gap: 2.4rem;
+			div {
+				height: 4rem;
+			}
+		}
+	}
+}
+
+.notFound {
+	min-height: 60vh;
+	padding: 6rem 5.6rem;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 2.4rem;
+
+	h1 {
+		font-size: clamp(3.2rem, 6vw, 6rem);
+	}
+
+	p,
+	a {
+		font-size: 1.6rem;
+		line-height: 1.5;
+	}
+
+	@media (max-width: 767px) {
+		padding: 4rem 2rem;
 	}
 }

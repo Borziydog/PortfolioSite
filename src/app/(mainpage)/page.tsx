@@ -1,11 +1,26 @@
+import { Suspense } from "react";
+import { ProjectCardsLoading } from "@/ui/loading/page-loading";
+import Projects from "./projects";
+import type { Metadata } from "next";
 import Link from "next/link";
 import s from "./mainpage.module.scss";
-import { typedFetch } from "@/lib/api-client";
-import { getProjects } from "@/lib/api/getProjects";
+import { siteDescription, siteName, siteTitle } from "@/lib/seo";
+import { ContactButton } from "@/ui/main/contactModal/contactbutton";
 
-export default async function Home() {
-	const projects = await getProjects();
+export const metadata: Metadata = {
+	alternates: { canonical: "/" },
+	openGraph: {
+		type: "website",
+		locale: "ru_RU",
+		siteName,
+		title: siteTitle,
+		description: siteDescription,
+		url: "/",
+		images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteTitle }],
+	},
+};
 
+export default function Home() {
 	return (
 		<>
 			<div className={s.page}>
@@ -21,7 +36,7 @@ export default async function Home() {
 					</div>
 					<div className={s.flexOneLine}>
 						<p className={s.readyToNew}>Разработчик</p>
-						<p className={s.quote} style={{ marginLeft: "auto", marginRight: "auto" }}>
+						<p className={`${s.quote} ${s.intapiweb}`}>
 							ИНТЕРФЕЙСЫ / API / ВЕБ-ПРИЛОЖЕНИЯ
 						</p>
 					</div>
@@ -39,7 +54,7 @@ export default async function Home() {
 							</p>
 
 							<div className={s.flexOneLine} style={{ gap: "4rem" }}>
-								<button className={s.feedback}>
+								<ContactButton className={s.feedback}>
 									Обсудить проект
 									<svg
 										width="14"
@@ -53,12 +68,14 @@ export default async function Home() {
 											fill="#10110F"
 										/>
 									</svg>
-								</button>
+								</ContactButton>
 								<Link href={"/#project"} className={s.watchProject}>
 									Смотреть проекты ↓
 								</Link>
 							</div>
-							<p className={s.quote}>FULL-CYCLE DEVELOPMENT</p>
+							<p className={s.quote} id="fullcycle">
+								FULL-CYCLE DEVELOPMENT
+							</p>
 						</div>
 						<div className={s.illustration}>
 							<svg
@@ -266,7 +283,7 @@ export default async function Home() {
 						</div>
 					</div>
 				</main>
-				<article id="#stack" className={s.stack}>
+				<article id="stack" className={s.stack}>
 					<p className={s.articleHead}>01 / ТЕХНОЛОГИИ</p>
 					<div className={s.flex}>
 						<div className={s.info}>
@@ -297,46 +314,12 @@ export default async function Home() {
 						</div>
 					</div>
 				</article>
-				<article className={s.projectCard} id="#projects">
+				<article className={s.projectCard} id="project">
 					<p className={s.articleHead}>02 / ПРОЕКТЫ</p>
 					<h2>Идеи в действии.</h2>
-					<div className={s.projects}>
-						{projects.items.map((p) => (
-							<Link href={`/project/${p.id}`} key={p.id} className={s.project}>
-								<img
-									src={`${process.env.NEXT_PUBLIC_BACKEND_URL}${p.image.url}`}
-									alt={p.image.alt}
-								/>
-								<div className={s.content}>
-									<div className={s.info}>
-										<h3>{p.title}</h3>
-										<p>
-											{p.tags.map((tag, index) => {
-												let tagg = tag;
-												if (p.tags[index + 1]) {
-													tagg = `${tag} ·`;
-												}
-												return tagg;
-											})}
-										</p>
-									</div>
-
-									<svg
-										width="16"
-										height="16"
-										viewBox="0 0 16 16"
-										fill="none"
-										xmlns="http://www.w3.org/2000/svg"
-									>
-										<path
-											d="M1.55109 15.2529L-4.3869e-05 13.7017L11.534 2.14774H2.62496L2.64484 1.04904e-05H15.2329V12.608H13.0653L13.0852 3.69887L1.55109 15.2529Z"
-											fill="#D4FF48"
-										/>
-									</svg>
-								</div>
-							</Link>
-						))}
-					</div>
+					<Suspense fallback={<ProjectCardsLoading />}>
+						<Projects />
+					</Suspense>
 				</article>
 			</div>
 		</>

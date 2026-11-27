@@ -1,0 +1,170 @@
+name: portfolio
+
+x-logging: &logging
+    driver: local
+    options:
+        max-size: "10m"
+        max-file: "3"
+
+x-api-environment: &api-environment
+    NODE_ENV: production
+    DATABASE_URL: postgresql://portfolio:${POSTGRES_PASSWORD:?Run init-env.sh}@postgres:5432/portfolio?schema=public&connection_limit=5&pool_timeout=20
+    PORT: "3001"
+    UPLOAD_DIR: /app/uploads
+    ADMIN_ORIGIN: ${ADMIN_ORIGIN:-https://admin.borziydog.space}
+    PUBLIC_ORIGINS: ${PUBLIC_ORIGINS:-https://borziydog.space}
+    ACCESS_TOKEN_SECRET: ${ACCESS_TOKEN_SECRET:?Run init-env.sh}
+    REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET:?Run init-env.sh}
+    ACCESS_TOKEN_TTL: 15m
+    REFRESH_TOKEN_TTL: 7d
+    COOKIE_SECURE: ${COOKIE_SECURE:-true}
+    INITIAL_ADMIN_LOGIN: ${INITIAL_ADMIN_LOGIN:-alex}
+    INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:?Run init-env.sh}
+    MAX_UPLOAD_MB: "10"
+    TRUST_PROXY: "1"
+
+services:
+    postgres:
+        image: postgres:17-alpine
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: portfolio
+            POSTGRES_USER: portfolio
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run init-env.sh}
+        command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=20"]
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        networks: [database]
+        mem_limit: 256m
+        logging: *logging
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+            interval: 5s
+            timeout: 5s
+            retries: 20
+
+    migrate:
+        image: portfolio-migrate:${IMAGE_TAG:-latest}
+        pull_policy: never
+        build:
+            context: ../../PortfolioApi
+            target: migration
+        environment:
+            DATABASE_URL: postgresql://portfolio:${POSTGRES_PASSWORD:?Run init-env.sh}@postgres:5432/portfolio?schema=public&connection_limit=1
+        networks: [database]
+        mem_limit: 384m
+        logging: *logging
+        depends_on:
+            postgres:
+                condition: service_healthy
+
+    api:
+        image: portfolio-api:${IMAGE_TAG:-latest}
+        pull_policy: never
+        build:
+            context: ../../PortfolioApi
+            target: runner
+        restart: unless-stopped
+        init: true
+        environment:
+            <<: *api-environment
+            NODE_OPTIONS: --max-old-space-size=256
+        volumes:
+            - uploads:/app/uploads
+        networks: [application, database]
+        mem_limit: 384m
+        logging: *logging
+        depends_on:
+            migrate:
+                condition: service_completed_successfully
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "node",
+                    "-e",
+                    "fetch('http://127.0.0.1:3001/projects').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+                ]
+            interval: 30s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
+
+    site:
+        image: portfolio-site:${IMAGE_TAG:-latest}
+        pull_policy: never
+        build:
+            context: ..
+            args:
+                NEXT_PUBLIC_BACKEND_URL: ""
+        restart: unless-stopped
+        init: true
+        environment:
+            NODE_ENV: production
+            BACKEND_URL: http://api:3001
+            NEXT_PUBLIC_BACKEND_URL: ""
+            NODE_OPTIONS: --max-old-space-size=384
+        networks: [application]
+        mem_limit: 640m
+        logging: *logging
+        depends_on:
+            api:
+                condition: service_healthy
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "node",
+                    "-e",
+                    "fetch('http://127.0.0.1:3000/favicon.ico').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+                ]
+            interval: 30s
+            timeout: 5s
+            retries: 5
+            start_period: 30s
+
+    admin:
+        image: portfolio-admin:${IMAGE_TAG:-latest}
+        pull_policy: never
+        build:
+            context: ../../Vizitka-Admin
+        restart: unless-stopped
+        networks: [application]
+        mem_limit: 64m
+        logging: *logging
+        depends_on:
+            api:
+                condition: service_healthy
+
+    caddy:
+        image: caddy:2.11.9-alpine
+        restart: unless-stopped
+        environment:
+            SITE_ADDRESS: ${SITE_ADDRESS:-borziydog.space}
+            ADMIN_ADDRESS: ${ADMIN_ADDRESS:-admin.borziydog.space}
+        ports:
+            - "${HTTP_PORT:-80}:80"
+            - "${HTTPS_PORT:-443}:443"
+        volumes:
+            - ./Caddyfile:/etc/caddy/Caddyfile:ro
+            - caddy_data:/data
+            - caddy_config:/config
+        networks: [application]
+        mem_limit: 128m
+        logging: *logging
+        depends_on:
+            site:
+                condition: service_healthy
+            admin:
+                condition: service_started
+
+networks:
+    application:
+    database:
+        internal: true
+
+volumes:
+    postgres_data:
+    uploads:
+    caddy_data:
+    caddy_config:

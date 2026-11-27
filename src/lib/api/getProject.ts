@@ -1,5 +1,6 @@
-import { typedFetch } from "@/lib/api-client";
+import { HttpError, typedFetch } from "@/lib/api-client";
 import { cacheLife, cacheTag } from "next/cache";
+import { notFound } from "next/navigation";
 
 export interface ProjectImage {
 	id: string;
@@ -112,13 +113,22 @@ export interface ProjectResponse {
 	data: Project;
 }
 
-export async function getProject(id: string): Promise<ProjectResponse> {
+async function getCachedProject(id: string): Promise<ProjectResponse | null> {
 	"use cache";
 
 	cacheLife("hours");
 	cacheTag("project", id);
 
-	const res = await typedFetch<ProjectResponse>(`projects/${id}`);
+	try {
+		return await typedFetch<ProjectResponse>(`projects/${encodeURIComponent(id)}`);
+	} catch (error) {
+		if (error instanceof HttpError && error.status === 404) return null;
+		throw error;
+	}
+}
 
-	return res;
+export async function getProject(id: string): Promise<ProjectResponse> {
+	const project = await getCachedProject(id);
+	if (!project) notFound();
+	return project;
 }
